@@ -1,0 +1,27 @@
+{%extends 'base.html' %}
+
+{%block head%} 
+  <title>flask app</title>
+{%endblock%}
+
+{%block body%}
+<div class="content">
+  
+
+   <div>
+    <h1 align="center">Update Your Task {{task.id}}</h1>
+   </div>
+  <div>
+    <form action="/update/{{task.id}}" method="post">
+
+      <label for="task">Enter Your Task</label>
+      <input type="text" name="update_task" id="task" value="{{task.content}}"><br>
+      <input type="submit" value="Update Task">
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

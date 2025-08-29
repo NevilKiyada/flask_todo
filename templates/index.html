@@ -1,0 +1,45 @@
+{%extends 'base.html' %}
+
+{%block head%} 
+  <title>flask app</title>
+{%endblock%}
+
+{%block body%}
+<div class="content">
+  <div>
+      <table border="2">
+    <tr>
+      <th>Task</th>
+      <th>Added</th>
+      <th colspan="2">Action</th>
+
+    </tr>
+    {%for task in tasks %}
+    <tr>
+      <td>{{task.content}}</td>
+      <td>{{task.date_column.date()}}</td>
+      <td>
+        <a href="/delete/{{task.id}}">Delete</a>
+      </td>
+      <td>
+        <a href="/update/{{task.id}}">Update</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+
+  <div>
+    
+    <form action="/" method="post">
+      <label for="task">Enter Your Task</label>
+      <input type="text" name="task" id="task"><br>
+      <input type="submit" value="Add Task">
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}
